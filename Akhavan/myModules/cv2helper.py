@@ -1,0 +1,63 @@
+import cv2
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+def imgshow(im):
+    im = cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
+    plt.figure(figsize=(10, 7))
+    plt.imshow(im)
+    plt.axis(False)
+
+
+def RGB_Histogram(im, plt_color_order=False):
+    """Enter images for calculation histogram, for OpenCV channels (BGR) or plt channels
+    (RGB) output histogram channels will be order RGB"""
+    if plt_color_order:
+        im = cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
+
+    intensity_range = 2 ** int(str(im.dtype)[4:])
+    if im.ndim == 2:
+        im = im.reshape(im.shape[0], im.shape[1], 1)
+
+    number_channels = im.shape[-1]
+    histogram = np.zeros((number_channels, intensity_range))
+    for channel in range(number_channels):
+        h = []
+        for intensity in range(intensity_range):
+            h.append(np.count_nonzero(im[..., channel] == intensity))
+        histogram[channel, :] = np.array(h)
+
+    colors = range(intensity_range)
+    plt.figure(figsize=(10, 7))
+    if histogram.shape[0] == 3:  # plot histogram of color images
+        if plt_color_order:  # plt color order channels means RGB order
+            plt.plot(colors, histogram[0, :], c="r", label="Red Channel")  # Red Channel
+            plt.plot(
+                colors, histogram[1, :], c="g", label="Green Channel"
+            )  # Green Channel
+            plt.plot(
+                colors, histogram[2, :], c="b", label="Blue Channel"
+            )  # Blue Channel
+            plt.title("histogran plt color channel order")
+
+        else:  # cv2 color order channels means RGB order
+            plt.plot(
+                colors, histogram[2, :], c="b", label="Blue Channel"
+            )  # Blue Channel
+            plt.plot(
+                colors, histogram[1, :], c="g", label="Green Channel"
+            )  # Green Channel
+            plt.plot(colors, histogram[0, :], c="r", label="Red Channel")  # Red Channel
+            plt.title("histogran OpenCV color channel order")
+        plt.legend()
+
+    else:  # plot histogram of grayscale images
+        plt.plot(colors, histogram[0], c=".5")  # Red Channel
+        plt.title("histogran for GrayScale image")
+
+    plt.xlabel("Intensity")
+    plt.ylabel("Number of pixel")
+    plt.show()
+
+    return histogram
