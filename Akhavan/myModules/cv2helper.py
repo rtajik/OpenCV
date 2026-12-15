@@ -11,14 +11,15 @@ def imgshow(im):
 
 
 def RGB_Histogram(im, plt_color_order=False):
-    """Enter images for calculation histogram, for OpenCV channels (BGR) or plt channels
+    """Enter image for calculation histogram, for OpenCV channels (BGR) or plt channels
     (RGB) output histogram channels will be order RGB"""
-    if plt_color_order:
+    if not plt_color_order and im.ndim != 2:
         im = cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
 
     intensity_range = dtype2level(im)
     if im.ndim == 2:
         im = im.reshape(im.shape[0], im.shape[1], 1)
+        print(im.shape)
 
     number_channels = im.shape[-1]
     histogram = np.zeros((number_channels, intensity_range))
@@ -41,7 +42,7 @@ def RGB_Histogram(im, plt_color_order=False):
             )  # Blue Channel
             plt.title("histogran plt color channel order")
 
-        else:  # cv2 color order channels means RGB order
+        else:  # cv2 color order channels means BGR order
             plt.plot(
                 colors, histogram[2, :], c="b", label="Blue Channel"
             )  # Blue Channel
