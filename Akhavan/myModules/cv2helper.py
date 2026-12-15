@@ -16,7 +16,7 @@ def RGB_Histogram(im, plt_color_order=False):
     if plt_color_order:
         im = cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
 
-    intensity_range = 2 ** int(str(im.dtype)[4:])
+    intensity_range = dtype2level(im)
     if im.ndim == 2:
         im = im.reshape(im.shape[0], im.shape[1], 1)
 
@@ -61,3 +61,16 @@ def RGB_Histogram(im, plt_color_order=False):
     plt.show()
 
     return histogram
+
+
+def dtype2level(tensor):
+    """Convert ndarray dtype to number of levels in each dtype"""
+    dType = str(tensor.dtype)
+    c = 0
+    d = dType[c]
+    while d.isalpha():
+        c += 1
+        d = dType[:c]
+
+    log_levels = int(dType[c - 1 :])
+    return 2**log_levels
