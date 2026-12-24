@@ -3,11 +3,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def imgshow(im):
+def imgshow(im, title=None):
 
     if type(im) is not tuple:
         im = cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
         plt.figure(figsize=(10, 7))
+        plt.title(title)
         plt.imshow(im)
         plt.axis(False)
     else:
@@ -16,6 +17,7 @@ def imgshow(im):
         for i in range(sub):
             im_ = cv2.cvtColor(im[i], cv2.COLOR_BGR2RGB)
             plt.subplot(1, sub, i + 1)
+            plt.title(title[i])
             plt.imshow(im_)
             plt.axis(False)
 
